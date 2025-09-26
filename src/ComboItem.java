@@ -5,6 +5,7 @@ import java.util.List;
 public class ComboItem extends Item {
     private List<Item> items = new ArrayList<>();
     private double desconto; // ex: 10 = 10%
+    private double descontoEspecial;
 
     public ComboItem(String id, String nome, double desconto) {
         super(id, nome);
@@ -17,7 +18,7 @@ public class ComboItem extends Item {
     }
 
     public List<Item> getItems() {
-        return new ArrayList<Item>(items); // cópia para proteger lista interna
+        return new ArrayList<>(items); // cópia para proteger lista interna
     }
 
     public double getDesconto() {
@@ -25,12 +26,32 @@ public class ComboItem extends Item {
     }
 
     public void setDesconto(double desconto) {
-        if (desconto < 0 || desconto > 100)
-            throw new IllegalArgumentException("desconto inválido");
-        this.desconto = desconto;
+
+    if (desconto < 0 || desconto > 100)
+    throw new IllegalArgumentException("desconto inválido");
+
+    int quantpedido = items.size();
+
+    if(items.isEmpty()) {
+        System.out.println("Quantidade zerada !");
+    }else if(quantpedido > 1 && quantpedido < 3){
+        descontoEspecial = 5;
+    }else if(quantpedido >= 3 && quantpedido < 5){
+        descontoEspecial = 7.5;
+    }else if(quantpedido >= 5 && quantpedido < 7){
+        descontoEspecial = 10;
+    }else if(quantpedido >= 8 && quantpedido < 10){
+        descontoEspecial = 15;
+    }else if(quantpedido >= 10 && quantpedido < 15){
+        descontoEspecial = 15;
+    }else if(quantpedido >= 15){
+        descontoEspecial = 20;
+    }else{
+        descontoEspecial = 0;
     }
 
-    
+    this.desconto = desconto + descontoEspecial;
+    }
 
 
     // Polimorfismo em ação: calcula preço com base nos preços dos itens (getPrice de cada Item)
@@ -40,7 +61,7 @@ public class ComboItem extends Item {
         for (Item it : items) {
             sum += it.getPreco(); // chama a implementação correta em runtime
         }
-        double calcDesconto = sum * (desconto / 100.0);
+        double calcDesconto = sum * ((desconto) / 100.0);
         return sum - calcDesconto;
     }
 
